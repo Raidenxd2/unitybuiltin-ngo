@@ -2005,7 +2005,7 @@ namespace Unity.Netcode
                     {
                         continue;
                     }
-                    sceneEventData.SceneHash = SceneHashFromNameOrPath(scene.path);
+                    // sceneEventData.SceneHash = SceneHashFromNameOrPath(scene.path);
                     if (sceneEventData.SceneHash == sceneEventData.ActiveSceneHash)
                     {
                         hasSynchronizedActive = true;
@@ -2015,33 +2015,33 @@ namespace Unity.Netcode
                     if (NetworkManager.DistributedAuthorityMode)
                     {
                         sceneEventData.SenderClientId = NetworkManager.LocalClientId;
-                        sceneEventData.SceneHandle = ClientSceneHandleToServerSceneHandle[scene.handle];
+                        // sceneEventData.SceneHandle = ClientSceneHandleToServerSceneHandle[scene.handle];
                     }
                     else
                     {
-                        sceneEventData.SceneHandle = scene.handle;
+                        // sceneEventData.SceneHandle = scene.handle;
                     }
                 }
-                else if (!ValidateSceneBeforeLoading(scene.buildIndex, scene.name, LoadSceneMode.Additive))
-                {
-                    continue;
-                }
+                // else if (!ValidateSceneBeforeLoading(scene.buildIndex, scene.name, LoadSceneMode.Additive))
+                // {
+                //     continue;
+                // }
 
-                // If we are just a normal client and in distributed authority mode, then always use the known server scene handle
-                if (NetworkManager.DistributedAuthorityMode && NetworkManager.CMBServiceConnection)
-                {
-                    sceneEventData.AddSceneToSynchronize(SceneHashFromNameOrPath(scene.path), ClientSceneHandleToServerSceneHandle[scene.handle]);
-                }
-                else
-                {
-                    sceneEventData.AddSceneToSynchronize(SceneHashFromNameOrPath(scene.path), scene.handle);
-                }
+                // // If we are just a normal client and in distributed authority mode, then always use the known server scene handle
+                // if (NetworkManager.DistributedAuthorityMode && NetworkManager.CMBServiceConnection)
+                // {
+                //     sceneEventData.AddSceneToSynchronize(SceneHashFromNameOrPath(scene.path), ClientSceneHandleToServerSceneHandle[scene.handle]);
+                // }
+                // else
+                // {
+                //     sceneEventData.AddSceneToSynchronize(SceneHashFromNameOrPath(scene.path), scene.handle);
+                // }
             }
 
-            if (!hasSynchronizedActive && NetworkManager.CMBServiceConnection && synchronizingService)
-            {
-                sceneEventData.AddSceneToSynchronize(BuildIndexToHash[activeScene.buildIndex], ClientSceneHandleToServerSceneHandle[activeScene.handle]);
-            }
+            // if (!hasSynchronizedActive && NetworkManager.CMBServiceConnection && synchronizingService)
+            // {
+            //     sceneEventData.AddSceneToSynchronize(BuildIndexToHash[activeScene.buildIndex], ClientSceneHandleToServerSceneHandle[activeScene.handle]);
+            // }
 
             sceneEventData.AddSpawnedNetworkObjects();
             sceneEventData.AddDespawnedInSceneNetworkObjects();
